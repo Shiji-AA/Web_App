@@ -32,8 +32,7 @@ AxiosInstance.post("/login",{email,password})
 
 .then((response)=>{
 if(response.data){
-    //console.log(response.data,"reponseeeeeeeeeeeeeeeeeeee")
-  localStorage.setItem("token",response.data.token)
+  console.log(response.data,"reponseeeeeeeeeeeeeeeeeeee")
   dispatch(setUserInfo(response.data.user))
   toast.success(response.data.message); 
   navigate("/home");

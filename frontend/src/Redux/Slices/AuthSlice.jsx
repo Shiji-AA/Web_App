@@ -12,8 +12,7 @@ const authSlice = createSlice({
             state.userdata = action.payload;
         },
 
-        logout:(state)=>{
-        localStorage.removeItem("token")
+        logout:(state)=>{       
         state.userdata = null;
     },
 

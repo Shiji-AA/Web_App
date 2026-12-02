@@ -5,8 +5,10 @@ import dotenv from 'dotenv'
 dotenv.config()
 import userRoutes from "./Routes/userRoutes.js" ;
 import { connectDB } from './config/db.js';
+import cookieParser from 'cookie-parser';
 connectDB()
 
+app.use(cookieParser());
 app.use(express.json());
 app.use(express.urlencoded({ extended: true }));
 app.use(cors({

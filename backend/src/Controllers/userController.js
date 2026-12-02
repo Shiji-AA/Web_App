@@ -56,13 +56,25 @@ const loginUser=async(req,res)=>{
         }
         const token=generateToken(user._id);
         
-        res.status(200).json({
-            message:"login successful",
-            token,
-            user:{
-                id:user._id,
-                name:user.name            }
-        })
+        // res.status(200).json({
+        //     message:"login successful",
+        //     token,
+        //     user:{
+        //         id:user._id,
+        //         name:user.name            }
+        // })
+
+        res.cookie('token', token, {
+    httpOnly: true,
+    secure: true,
+    sameSite: 'strict',
+    maxAge: 3 * 24 * 60 * 60 * 1000  // 3 days (matches your JWT expiry)
+});
+return res.json({
+  user,
+  message: "Login successful",
+});
+
        }
     catch(error){ 
         console.log(error) ;
