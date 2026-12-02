@@ -11,7 +11,7 @@ export default function Login() {
     const navigate=useNavigate()
     const dispatch=useDispatch();
     const user=useSelector((state)=>state.auth.userdata);
-    console.log(user,"user INFORMATION")
+    //console.log(user,"user INFORMATION")
 
     useEffect(()=>{
   if(user){
@@ -32,7 +32,7 @@ AxiosInstance.post("/login",{email,password})
 
 .then((response)=>{
 if(response.data){
-  console.log(response.data,"reponseeeeeeeeeeeeeeeeeeee")
+  //console.log(response.data,"reponseeeeeeeeeeeeeeeeeeee")
   dispatch(setUserInfo(response.data.user))
   toast.success(response.data.message); 
   navigate("/home");
