@@ -70,8 +70,14 @@ const loginUser=async(req,res)=>{
     sameSite: 'strict',
     maxAge: 3 * 24 * 60 * 60 * 1000  // 3 days (matches your JWT expiry)
 });
+
+const safeUser = {
+      _id: user._id,
+      name: user.name,      
+      //Only non sensitive fields should go to frontend
+    };
 return res.json({
-  user,
+  user:safeUser,
   message: "Login successful",
 });
 
